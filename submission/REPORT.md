@@ -3,7 +3,7 @@
 Nhóm: Dương Tuấn Hưng · Máy: Local Windows CPU (Intel Core i5-1135G7) · Adapter: live do nhóm train
 Đường: Tự do (bộ trích đơn hàng JSON tiếng Việt `examples/free/orders.jsonl` + regression `LogiX SQL`) · Model: HuggingFaceTB/SmolLM2-135M-Instruct (Apache-2.0)
 Repo: K5-L3A-Track3-Day21-DuongTuanHung-2A202603416-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: Đang cập nhật link Drive/HF (adapter đã train tại `adapters/free-lora/` và 3 file GGUF tại `out/custom-*.gguf`) · Công cụ AI đã dùng: Antigravity
+Link adapter / GGUF: https://drive.google.com/drive/folders/1Di3jOXL7f9ZChPH6vrUfWmeEn724nj3F?usp=sharing · Công cụ AI đã dùng: Antigravity
 
 ## 1 · Mask audit
 Trên tập `examples/free/orders.jsonl` (tách theo `group` thành 210 train / 30 dev, overlap `0 / 0 / 0`) với tokenizer `SmolLM2-135M-Instruct` ở mode `last`, loss chỉ tính trên phần JSON trả lời và `<|im_end|>` (`48 / 197` token ở row `ord-0000`, chiếm `25.1%` toàn tập train). Toàn bộ system prompt, tin nhắn người dùng và prefix `<|im_start|>assistant` bị mask (`-100`) để model không học thuộc prompt tĩnh hay tự bịa observation (tool results supervised = `False`).
