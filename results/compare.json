@@ -1,0 +1,36 @@
+{
+ "track": "free",
+ "trained_contract": "custom",
+ "bench": "data/custom/dev.jsonl",
+ "data": "data/custom/train.jsonl",
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "best_base_prompt": "few",
+ "k": 3,
+ "n_items": 20,
+ "shots": 4,
+ "pass_k": {
+  "base_best": 0.05,
+  "adapted": 0.0
+ },
+ "mean_score": {
+  "base_best": 0.1,
+  "adapted": 0.0333
+ },
+ "tokens_per_solved": {
+  "base_best": 5676,
+  "adapted": 5486
+ },
+ "regression": {
+  "contract": "sql",
+  "base": 0.0,
+  "adapted": 0.0,
+  "delta": 0.0
+ },
+ "overlap": {
+  "items": 20,
+  "exact": 0,
+  "near": 0,
+  "same_group": 0,
+  "examples": []
+ }
+}
