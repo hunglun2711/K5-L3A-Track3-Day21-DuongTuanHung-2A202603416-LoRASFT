@@ -1,12 +1,12 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Nhóm: Dương Tuấn Hưng · Máy: Local Windows CPU (CP1) + Google Colab T4 GPU (CP2–CP4) · Adapter: live do nhóm train
+Đường: LogiX · Model: Qwen3-0.6B
+Repo: K5-L3A-Track3-Day21-DuongTuanHung-2A202603416-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
+Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: Antigravity
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Trên task mẫu `A-0002` (decision 3/4, 1,194 token), mode `decision` chỉ tính loss trên 37 token quyết định cuối (`<tool_call>…</tool_call><|im_end|>`, chiếm 3.1%), trong khi toàn bộ system prompt, tool schema, user turn, các lượt trước và `<tool_response>` đều bị mask (`-100`). Tool result không mang loss (`False`) để model không học tự bịa observation từ môi trường; đồng thời việc tách mỗi quyết định một dòng giữ cho inference prompt là prefix đúng của text train (`prompt_alignment_ok = True`), khắc phục lỗi lệch `<think>\n\n</think>\n\n` ở các lượt giữa (`1/4` lượt khớp khi render cả trajectory).
 
 ## 2 · Train
 Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
